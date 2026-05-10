@@ -1,0 +1,19 @@
+{
+  "name": "n8n",
+  "image": "n8nio/n8n@sha256:ad25ffae37e1b45a9410d2175d486a43f377f9d8a36301386090f201d09fed17",
+  "remoteUser": "root",
+  "containerEnv": {
+    "N8N_HOST": "0.0.0.0",
+    "N8N_PORT": "5678",
+    "N8N_PROTOCOL": "http",
+    "GENERIC_TIMEZONE": "UTC"
+  },
+  "forwardPorts": [5678],
+  "customizations": {
+    "vscode": { "extensions": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode"] }
+  },
+  "portsAttributes": {
+    "5678": { "label": "n8n Workflow Editor", "onAutoForward": "openBrowser" }
+  },
+  "postStartCommand": "nohup n8n start > /tmp/n8n.log 2>&1 &"
+}
